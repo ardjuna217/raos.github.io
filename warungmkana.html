@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Warung Makan Raos - Tradisi Rasa Solo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        .hero-bg {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1541544741938-0af808871cc0?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-link:hover {
+            color: #fb923c;
+        }
+        
+        .tab-active {
+            border-bottom: 3px solid #f97316;
+            color: #f97316;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- Navigasi -->
+    <nav class="fixed w-full z-50 bg-white/90 backdrop-blur-md shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex-shrink-0 flex items-center">
+                    <span class="text-2xl font-bold text-green-700">Raos<span class="text-orange-500">Makan</span></span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8 font-medium">
+                        <a href="#home" class="nav-link">Beranda</a>
+                        <a href="#menu" class="nav-link">Daftar Menu</a>
+                        <a href="#about" class="nav-link">Tentang Kami</a>
+                        <a href="#location" class="nav-link">Lokasi</a>
+                    </div>
+                </div>
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="text-gray-600 hover:text-green-700">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t p-4 space-y-2">
+            <a href="#home" class="block py-2">Beranda</a>
+            <a href="#menu" class="block py-2">Daftar Menu</a>
+            <a href="#about" class="block py-2">Tentang Kami</a>
+            <a href="#location" class="block py-2">Lokasi</a>
+        </div>
+    </nav>
+
+    <!-- Bagian Hero -->
+    <section id="home" class="hero-bg h-[70vh] flex items-center justify-center text-white text-center px-4">
+        <div>
+            <h1 class="text-5xl md:text-7xl font-bold mb-4">Warung Makan Raos</h1>
+            <p class="text-xl md:text-2xl mb-8 font-light italic">"Tradisi Rasa Masakan Ibu yang Dirindukan"</p>
+            <a href="#menu" class="bg-orange-500 hover:bg-orange-600 text-white px-8 py-3 rounded-full font-bold text-lg transition duration-300 inline-block shadow-lg">
+                Lihat Menu Spesial
+            </a>
+        </div>
+    </section>
+
+    <!-- Bagian Menu (Terinspirasi Katalog Google Maps) -->
+    <section id="menu" class="py-20 max-w-7xl mx-auto px-4">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl md:text-4xl font-bold text-green-800">Menu Kami</h2>
+            <div class="h-1 w-20 bg-orange-500 mx-auto mt-4 rounded-full"></div>
+            <p class="mt-4 text-gray-600">Pilih hidangan favorit Anda dari dapur kami</p>
+        </div>
+
+        <!-- Filter Kategori (Visual Saja) -->
+        <div class="flex justify-center space-x-6 mb-10 overflow-x-auto pb-2 text-sm md:text-base whitespace-nowrap">
+            <button class="tab-active font-semibold px-4 py-2">Semua Menu</button>
+            <button class="text-gray-500 hover:text-orange-500 font-medium px-4 py-2">Makanan Utama</button>
+            <button class="text-gray-500 hover:text-orange-500 font-medium px-4 py-2">Paket Nasi</button>
+            <button class="text-gray-500 hover:text-orange-500 font-medium px-4 py-2">Minuman</button>
+        </div>
+
+        <!-- Grid Menu -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            
+            <!-- Menu 1 -->
+            <div class="bg-white rounded-xl shadow-md overflow-hidden menu-card transition duration-300">
+                <img src="https://images.unsplash.com/photo-1616070152767-3eb99cf10509?q=80&w=600&auto=format&fit=crop" alt="[Ayam Bakar Madu]" class="w-full h-40 object-cover">
+                <div class="p-4">
+                    <div class="flex justify-between items-start mb-1">
+                        <h3 class="font-bold text-gray-800">Ayam Bakar Madu</h3>
+                        <span class="text-green-600 font-bold text-sm">Rp 25rb</span>
+                    </div>
+                    <p class="text-gray-500 text-xs mb-4 line-clamp-2">Ayam bakar bumbu karamel madu spesial disajikan dengan sambal terasi.</p>
+                    <button onclick="window.open('https://wa.me/6285799500959?text=Saya%20ingin%20pesan%20Ayam%20Bakar%20Madu')" class="w-full border border-green-600 text-green-600 py-2 rounded-lg text-sm font-semibold hover:bg-green-600 hover:text-white transition">Pesan</button>
+                </div>
+            </div>
+
+            <!-- Menu 2 -->
+            <div class="bg-white rounded-xl shadow-md overflow-hidden menu-card transition duration-300">
+                <img src="https://images.unsplash.com/photo-1626700051175-6818013e184f?q=80&w=600&auto=format&fit=crop" alt="[Gurame Goreng]" class="w-full h-40 object-cover">
+                <div class="p-4">
+                    <div class="flex justify-between items-start mb-1">
+                        <h3 class="font-bold text-gray-800">Gurame Terbang</h3>
+                        <span class="text-green-600 font-bold text-sm">Rp 65rb</span>
+                    </div>
+                    <p class="text-gray-500 text-xs mb-4 line-clamp-2">Ikan Gurame porsi besar, digoreng garing menyerupai sayap. Cocok untuk sharing.</p>
+                    <button onclick="window.open('https://wa.me/6285799500959?text=Saya%20ingin%20pesan%20Gurame%20Terbang')" class="w-full border border-green-600 text-green-600 py-2 rounded-lg text-sm font-semibold hover:bg-green-600 hover:text-white transition">Pesan</button>
+                </div>
+            </div>
+
+            <!-- Menu 3 -->
+            <div class="bg-white rounded-xl shadow-md overflow-hidden menu-card transition duration-300">
+                <img src="https://images.unsplash.com/photo-1606787366850-de6330128bfc?q=80&w=600&auto=format&fit=crop" alt="[Nasi Liwet]" class="w-full h-40 object-cover">
+                <div class="p-4">
+                    <div class="flex justify-between items-start mb-1">
+                        <h3 class="font-bold text-gray-800">Nasi Liwet Komplit</h3>
+                        <span class="text-green-600 font-bold text-sm">Rp 30rb</span>
+                    </div>
+                    <p class="text-gray-500 text-xs mb-4 line-clamp-2">Nasi gurih santan dengan teri, ayam suwir, telur, dan sambal goreng labu.</p>
+                    <button onclick="window.open('https://wa.me/6285799500959?text=Saya%20ingin%20pesan%20Nasi%20Liwet%20Komplit')" class="w-full border border-green-600 text-green-600 py-2 rounded-lg text-sm font-semibold hover:bg-green-600 hover:text-white transition">Pesan</button>
+                </div>
+            </div>
+
+            <!-- Menu 4 -->
+            <div class="bg-white rounded-xl shadow-md overflow-hidden menu-card transition duration-300">
+                <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=600&auto=format&fit=crop" alt="[Iga Bakar]" class="w-full h-40 object-cover">
+                <div class="p-4">
+                    <div class="flex justify-between items-start mb-1">
+                        <h3 class="font-bold text-gray-800">Iga Bakar Penyet</h3>
+                        <span class="text-green-600 font-bold text-sm">Rp 45rb</span>
+                    </div>
+                    <p class="text-gray-500 text-xs mb-4 line-clamp-2">Iga sapi pilihan yang empuk dengan sambal penyet pedas nendang.</p>
+                    <button onclick="window.open('https://wa.me/6285799500959?text=Saya%20ingin%20pesan%20Iga%20Bakar%20Penyet')" class="w-full border border-green-600 text-green-600 py-2 rounded-lg text-sm font-semibold hover:bg-green-600 hover:text-white transition">Pesan</button>
+                </div>
+            </div>
+
+            <!-- Menu 5 (Kategori Minuman) -->
+            <div class="bg-white rounded-xl shadow-md overflow-hidden menu-card transition duration-300">
+                <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?q=80&w=600&auto=format&fit=crop" alt="[Es Jeruk Peras]" class="w-full h-40 object-cover">
+                <div class="p-4">
+                    <div class="flex justify-between items-start mb-1">
+                        <h3 class="font-bold text-gray-800">Es Jeruk Murni</h3>
+                        <span class="text-green-600 font-bold text-sm">Rp 10rb</span>
+                    </div>
+                    <p class="text-gray-500 text-xs mb-4 line-clamp-2">Jeruk peras segar tanpa pemanis buatan. Sangat menyegarkan!</p>
+                    <button onclick="window.open('https://wa.me/6285799500959?text=Saya%20ingin%20pesan%20Es%20Jeruk%20Murni')" class="w-full border border-green-600 text-green-600 py-2 rounded-lg text-sm font-semibold hover:bg-green-600 hover:text-white transition">Pesan</button>
+                </div>
+            </div>
+
+            <!-- Menu 6 -->
+            <div class="bg-white rounded-xl shadow-md overflow-hidden menu-card transition duration-300">
+                <img src="https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?q=80&w=600&auto=format&fit=crop" alt="[Es Teh]" class="w-full h-40 object-cover">
+                <div class="p-4">
+                    <div class="flex justify-between items-start mb-1">
+                        <h3 class="font-bold text-gray-800">Es Teh Manis</h3>
+                        <span class="text-green-600 font-bold text-sm">Rp 5rb</span>
+                    </div>
+                    <p class="text-gray-500 text-xs mb-4 line-clamp-2">Teh wangi khas Solo dengan es kristal yang jernih.</p>
+                    <button onclick="window.open('https://wa.me/6285799500959?text=Saya%20ingin%20pesan%20Es%20Teh%20Manis')" class="w-full border border-green-600 text-green-600 py-2 rounded-lg text-sm font-semibold hover:bg-green-600 hover:text-white transition">Pesan</button>
+                </div>
+            </div>
+
+            <!-- Menu 7 -->
+            <div class="bg-white rounded-xl shadow-md overflow-hidden menu-card transition duration-300">
+                <img src="https://images.unsplash.com/photo-1594212699903-ec8a3ecc50f1?q=80&w=600&auto=format&fit=crop" alt="[Mendoan]" class="w-full h-40 object-cover">
+                <div class="p-4">
+                    <div class="flex justify-between items-start mb-1">
+                        <h3 class="font-bold text-gray-800">Mendoan Panas</h3>
+                        <span class="text-green-600 font-bold text-sm">Rp 12rb</span>
+                    </div>
+                    <p class="text-gray-500 text-xs mb-4 line-clamp-2">Tempe mendoan isi 4 potong besar dengan cocolan kecap cabe rawit.</p>
+                    <button onclick="window.open('https://wa.me/6285799500959?text=Saya%20ingin%20pesan%20Mendoan')" class="w-full border border-green-600 text-green-600 py-2 rounded-lg text-sm font-semibold hover:bg-green-600 hover:text-white transition">Pesan</button>
+                </div>
+            </div>
+
+            <!-- Menu 8 -->
+            <div class="bg-white rounded-xl shadow-md overflow-hidden menu-card transition duration-300">
+                <img src="https://images.unsplash.com/photo-1541014741259-df529411b96a?q=80&w=600&auto=format&fit=crop" alt="[Cah Kangkung]" class="w-full h-40 object-cover">
+                <div class="p-4">
+                    <div class="flex justify-between items-start mb-1">
+                        <h3 class="font-bold text-gray-800">Cah Kangkung Tauco</h3>
+                        <span class="text-green-600 font-bold text-sm">Rp 15rb</span>
+                    </div>
+                    <p class="text-gray-500 text-xs mb-4 line-clamp-2">Tumis kangkung segar dengan bumbu tauco pilihan dan potongan cabe merah.</p>
+                    <button onclick="window.open('https://wa.me/6285799500959?text=Saya%20ingin%20pesan%20Cah%20Kangkung')" class="w-full border border-green-600 text-green-600 py-2 rounded-lg text-sm font-semibold hover:bg-green-600 hover:text-white transition">Pesan</button>
+                </div>
+            </div>
+
+        </div>
+        
+        <div class="mt-12 text-center">
+            <p class="text-sm text-gray-500 italic mb-4">* Harga dapat berubah sewaktu-waktu</p>
+            <button onclick="window.open('https://wa.me/6285799500959?text=Halo%20Warung%20Raos,%20boleh%20minta%20daftar%20menu%20lengkapnya?')" class="bg-green-600 text-white px-6 py-2 rounded-full font-semibold hover:bg-green-700 transition">Lihat Menu Selengkapnya</button>
+        </div>
+    </section>
+
+    <!-- Bagian Tentang -->
+    <section id="about" class="py-20 bg-green-50">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row items-center gap-12">
+            <div class="flex-1">
+                <img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?q=80&w=800&auto=format&fit=crop" alt="[Suasana Warung Raos]" class="rounded-3xl shadow-xl border-8 border-white">
+            </div>
+            <div class="flex-1">
+                <h2 class="text-3xl font-bold text-green-800 mb-6 uppercase tracking-wide">Tradisi Rasa Solo</h2>
+                <p class="text-gray-700 leading-relaxed mb-6">
+                    Sejak 2010, **Warung Makan Raos** telah menjadi rumah bagi mereka yang merindukan masakan rumah yang otentik. Terletak di jantung Kota Surakarta, kami bangga menyajikan bahan-bahan lokal terbaik yang diolah dengan resep warisan keluarga.
+                </p>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="p-4 bg-white rounded-2xl shadow-sm border-l-4 border-orange-500">
+                        <span class="block text-2xl font-bold text-green-700">Terpercaya</span>
+                        <span class="text-xs text-gray-400 font-medium">Bahan Selalu Segar</span>
+                    </div>
+                    <div class="p-4 bg-white rounded-2xl shadow-sm border-l-4 border-green-500">
+                        <span class="block text-2xl font-bold text-green-700">Bersih</span>
+                        <span class="text-xs text-gray-400 font-medium">Standar Higienis</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lokasi & Kontak -->
+    <section id="location" class="py-20 max-w-7xl mx-auto px-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+            <div>
+                <h2 class="text-3xl font-bold text-green-800 mb-6">Lokasi & Jam Buka</h2>
+                <div class="space-y-6 mb-8">
+                    <div class="flex items-start gap-4">
+                        <div class="bg-orange-100 p-3 rounded-full text-orange-600">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-800">Alamat Lengkap</h4>
+                            <p class="text-gray-600 text-sm leading-relaxed">Jl. Ir. Juanda No.256, Pucangsawit, Kec. Jebres, Kota Surakarta, Jawa Tengah 57125</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="bg-orange-100 p-3 rounded-full text-orange-600">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-800">Waktu Operasional</h4>
+                            <p class="text-gray-600 text-sm">Buka Setiap Hari: <span class="font-bold text-gray-800">09:00 - 21:00 WIB</span></p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="bg-green-100 p-3 rounded-full text-green-600">
+                            <i class="fab fa-whatsapp"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 text-sm">Hubungi Kami</h4>
+                            <p class="text-gray-600 font-medium">0857-9950-0959</p>
+                        </div>
+                    </div>
+                </div>
+                <button onclick="window.open('https://wa.me/6285799500959')" class="w-full bg-green-600 text-white py-4 rounded-xl font-bold hover:bg-green-700 transition-all shadow-md active:scale-95 flex items-center justify-center gap-2">
+                    <i class="fab fa-whatsapp text-xl"></i> Chat Pesanan Sekarang
+                </button>
+            </div>
+            
+            <div class="rounded-3xl overflow-hidden shadow-2xl h-96 border-4 border-white">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3955.102642512684!2d110.8524673!3d-7.5637568!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e7a16f6b5b5b5b5%3A0x123456789abcdef!2sPucangsawit%2C%20Jebres%2C%20Surakarta!5e0!3m2!1sid!2sid!4v1714810000000!5m2!1sid!2sid" 
+                    width="100%" 
+                    height="100%" 
+                    style="border:0;" 
+                    allowfullscreen="" 
+                    loading="lazy">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <h2 class="text-2xl font-bold mb-4 text-green-500">Raos Makan Solo</h2>
+            <div class="flex justify-center space-x-6 mb-8">
+                <a href="#" class="text-gray-400 hover:text-orange-400 transition text-xl"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="text-gray-400 hover:text-orange-400 transition text-xl"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="text-gray-400 hover:text-orange-400 transition text-xl"><i class="fab fa-tiktok"></i></a>
+            </div>
+            <p class="text-gray-500 text-sm border-t border-gray-800 pt-8">© 2024 Warung Makan Raos. Semua Hak Dilindungi. Dibuat dengan ❤️ di Surakarta.</p>
+        </div>
+    </footer>
+
+    <script>
+        const btn = document.getElementById('mobile-menu-button');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        const links = menu.querySelectorAll('a');
+        links.forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
